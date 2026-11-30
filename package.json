@@ -1,0 +1,25 @@
+{
+  "name": "asherfun",
+  "private": true,
+  "version": "1.2.0",
+  "description": "Asher.fun - Interactive 3D STEM Games, Multiplayer Moon Rover Wars & Brain Puzzles",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "start": "node server/index.js",
+    "start:ws": "node server/index.js"
+  },
+  "dependencies": {
+    "cannon-es": "^0.20.0",
+    "three": "^0.170.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

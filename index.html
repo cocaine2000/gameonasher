@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>asher.fun — 3D STEM Games, Physics Sandboxes &amp; Brain Puzzles</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <!-- Top Bar -->
+    <nav class="topbar" aria-label="Site header">
+      <div class="topbar-inner">
+        <a href="#/" class="brand-logo" id="nav-home-link">
+          <span class="brand-cube" aria-hidden="true">🧊</span>
+          <span class="brand-text">asher<span class="brand-dot">.fun</span></span>
+        </a>
+
+        <div class="topbar-stats">
+          <div class="xp-pill" title="Total STEM XP earned across games">
+            <span aria-hidden="true">⚡</span>
+            <span id="xp-display">0</span>
+            <span class="xp-label">XP</span>
+          </div>
+          <div class="xp-pill solved-pill" title="Puzzles &amp; Missions Solved">
+            <span aria-hidden="true">🏆</span>
+            <span id="solved-display">0</span>
+          </div>
+          <button type="button" class="icon-btn" id="sound-toggle" aria-label="Toggle sound effects" title="Toggle Sound Effects">
+            🔊
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HUB VIEW (neal.fun inspired playground grid + 3D toy header) -->
+    <main id="hub-view" class="hub-view">
+      <section class="hero-banner">
+        <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-content">
+          <p class="hero-kicker">INTERACTIVE 3D STEM PLAYGROUND</p>
+          <h1 id="hub-heading" tabindex="-1">What do you want to experiment with today?</h1>
+          <p class="hero-sub">
+            Battle custom multiplayer Moon rovers in 1/6g, smash asteroids, launch siege boulders, bend RGB lasers, code bots, and test 3D bridges.
+            <span class="hero-hint">(Tip: Click the floating 3D objects behind this text!)</span>
+          </p>
+          <div class="filter-bar" role="toolbar" aria-label="Filter games by STEM category">
+            <button type="button" class="filter-pill active" data-filter="all">✨ All Experiments (7)</button>
+            <button type="button" class="filter-pill" data-filter="Physics">💥 Physics &amp; Space</button>
+            <button type="button" class="filter-pill" data-filter="Logic">🧠 Logic &amp; Optics</button>
+            <button type="button" class="filter-pill" data-filter="Engineering">⚙️ Engineering &amp; Code</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section" aria-label="3D Games and Puzzles">
+        <div id="game-grid" class="game-grid"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p>Built locally for curiosity, 3D tinkering &amp; STEM discovery • Progress saved automatically on your device.</p>
+        <button type="button" class="text-btn" id="reset-progress-btn">Reset Saved Progress</button>
+      </footer>
+    </main>
+
+    <!-- ACTIVE GAME VIEW -->
+    <section id="game-view" class="game-view" hidden>
+      <header class="game-topbar" id="game-hero-bar">
+        <div class="game-topbar-left">
+          <a href="#/" class="back-btn" id="back-to-hub-btn">
+            <span aria-hidden="true">←</span> All Games
+          </a>
+          <div class="game-title-wrap">
+            <h1 id="game-heading" tabindex="-1">Game Title</h1>
+            <span class="stem-tag" id="game-stem-badge">Physics</span>
+          </div>
+        </div>
+        <div class="game-topbar-right">
+          <div id="game-level-bar" class="level-selector" role="group" aria-label="Level selection"></div>
+          <button type="button" class="stem-info-btn" id="open-stem-modal-btn">
+            🔬 STEM Science
+          </button>
+        </div>
+      </header>
+
+      <div class="game-stage-wrapper">
+        <div id="game-mount" class="game-mount"></div>
+      </div>
+    </section>
+
+    <!-- STEM SCIENCE GUIDE MODAL (Native <dialog> with light-dismiss) -->
+    <dialog id="stem-modal" closedby="any" aria-labelledby="stem-modal-title">
+      <div class="modal-card">
+        <header class="modal-header">
+          <h1 id="stem-modal-title">The Science Behind It</h1>
+          <form method="dialog">
+            <button type="submit" class="icon-btn close-modal-btn" aria-label="Close science guide">✕</button>
+          </form>
+        </header>
+        <div id="stem-modal-body" class="modal-body"></div>
+        <footer class="modal-footer">
+          <form method="dialog">
+            <button type="submit" class="primary-btn" autofocus>Got It — Back to Lab!</button>
+          </form>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- VICTORY / MISSION COMPLETE MODAL -->
+    <dialog id="victory-modal" closedby="any" aria-labelledby="victory-modal-title">
+      <div class="modal-card victory-card">
+        <div class="victory-badge" id="victory-icon" aria-hidden="true">🏆</div>
+        <h1 id="victory-modal-title">Mission Accomplished!</h1>
+        <p id="victory-message" class="victory-msg">Awesome 3D problem solving!</p>
+        <div id="victory-stats" class="victory-stats"></div>
+        <footer class="modal-footer victory-actions">
+          <form method="dialog">
+            <button type="submit" value="stay" class="secondary-btn">Keep Tinkering</button>
+            <button type="submit" value="next" class="primary-btn" id="victory-next-btn" autofocus>Next Challenge →</button>
+          </form>
+        </footer>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
