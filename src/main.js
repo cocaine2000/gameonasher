@@ -295,18 +295,36 @@ function showHub() {
   });
 }
 
+const LEGACY_ROUTE_ALIASES = {
+  rover: 'moon-rover-rumble',
+  gravity: 'gravity-garden',
+  launch: 'launch-lab',
+  laser: 'laser-lab',
+  fold: 'fold-cube',
+  towers: 'tower-shuffle',
+  bits: 'binary-bulbs',
+  flip: 'circuit-flip',
+  pendulums: 'pendulum-wave',
+  fractal: 'fractal-forest',
+};
+
 function handleRoute() {
   const hash = window.location.hash || '#/';
   if (hash.startsWith('#/game/')) {
     const id = hash.slice('#/game/'.length).trim();
-    mountGameById(id);
+    mountGameById(LEGACY_ROUTE_ALIASES[id] || id);
   } else {
-    showHub();
+    const raw = hash.replace(/^#\/?/, '').trim();
+    if (raw && (LEGACY_ROUTE_ALIASES[raw] || GAMES.some((g) => g.id === raw))) {
+      mountGameById(LEGACY_ROUTE_ALIASES[raw] || raw);
+    } else {
+      showHub();
+    }
   }
 }
 
 renderGameCards();
 window.addEventListener('hashchange', handleRoute);
-if (window.location.hash && window.location.hash.startsWith('#/game/')) {
+if (window.location.hash && window.location.hash !== '#/') {
   handleRoute();
 }

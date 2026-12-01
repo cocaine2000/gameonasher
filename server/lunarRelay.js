@@ -1,19 +1,9 @@
 import { WebSocketServer } from 'ws';
+import { createGameRelayWss } from './gameRelay.js';
 
-export function attachLunarRelay(httpServer) {
-  if (!httpServer) return null;
+export function createLunarWss() {
   const wss = new WebSocketServer({ noServer: true });
   const players = new Map(); // clientId -> { ws, profile, state, lastSeen }
-
-  httpServer.on('upgrade', (req, socket, head) => {
-    if (req.url && req.url.startsWith('/ws-lunar')) {
-      wss.handleUpgrade(req, socket, head, (ws) => {
-        wss.emit('connection', ws, req);
-      });
-    } else {
-      socket.destroy();
-    }
-  });
 
   function broadcast(payload, excludeId = null) {
     const raw = JSON.stringify(payload);
@@ -128,7 +118,6 @@ export function attachLunarRelay(httpServer) {
     });
   });
 
-  // Heartbeat ping every 25s so proxies/load-balancers keep idle WebSockets open
   const interval = setInterval(() => {
     wss.clients.forEach((ws) => {
       if (ws.isAlive === false) return ws.terminate();
@@ -140,6 +129,37 @@ export function attachLunarRelay(httpServer) {
   wss.on('close', () => clearInterval(interval));
 
   return {
+    wss,
     getOnlineCount: () => players.size,
+  };
+}
+
+/**
+ * Attaches BOTH `/ws-lunar` (Lunar Bot Wars) and `/game-relay` (Moon Rover Rumble 4-letter rooms)
+ * onto a single HTTP server cleanly.
+ */
+export function attachLunarRelay(httpServer, { destroyUnknown = false } = {}) {
+  if (!httpServer) return null;
+  const lunar = createLunarWss();
+  const roomRelay = createGameRelayWss();
+
+  httpServer.on('upgrade', (req, socket, head) => {
+    const url = req.url || '';
+    if (url.startsWith('/ws-lunar')) {
+      lunar.wss.handleUpgrade(req, socket, head, (ws) => {
+        lunar.wss.emit('connection', ws, req);
+      });
+    } else if (url.startsWith('/game-relay')) {
+      roomRelay.wss.handleUpgrade(req, socket, head, (ws) => {
+        roomRelay.wss.emit('connection', ws, req);
+      });
+    } else if (destroyUnknown) {
+      socket.destroy();
+    }
+  });
+
+  return {
+    getOnlineCount: () => lunar.getOnlineCount(),
+    getRoomCount: () => roomRelay.getRoomCount(),
   };
 }

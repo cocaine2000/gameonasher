@@ -22,6 +22,7 @@ const server = http.createServer((req, res) => {
         ok: true,
         service: 'asherfun-multiplayer-ws',
         onlinePilots: relay ? relay.getOnlineCount() : 0,
+        activeRooms: relay ? relay.getRoomCount() : 0,
       })
     );
     return;
@@ -31,8 +32,8 @@ const server = http.createServer((req, res) => {
   res.end(JSON.stringify({ error: 'Not found' }));
 });
 
-relay = attachLunarRelay(server);
+relay = attachLunarRelay(server, { destroyUnknown: true });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`🌕 Asher.fun Multiplayer WebSocket Relay listening on 0.0.0.0:${PORT}`);
+  console.log(`🌕 GameOnAsher Multiplayer WebSocket Relay (/ws-lunar + /game-relay) listening on 0.0.0.0:${PORT}`);
 });

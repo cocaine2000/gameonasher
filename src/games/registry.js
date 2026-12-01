@@ -1,4 +1,4 @@
-// Lazy-loaded 3D Game Catalog — scales cleanly to 100+ games!
+// Lazy-loaded 3D STEM Game Catalog — 17 Playable 3D Games & Sandboxes!
 // Each game chunk is fetched on demand only when a player clicks its card.
 export const GAMES = [
   {
@@ -8,7 +8,7 @@ export const GAMES = [
     badge: 'Multiplayer • 1/6g',
     accent: '#34d399',
     gradient: 'radial-gradient(circle at 30% 25%, #1e293b 0%, #050814 85%)',
-    tagline: 'Multiplayer Moon Rover combat in 1/6 gravity! Tune Range, Weight, Height & Balance — Grab > Defence, Offence > Grab, Defence > Offence!',
+    tagline: 'Custom Rover Engineering & Live Moon Combat in 1/6g! Tune Range, Weight, Height & Balance — Grab > Defence, Offence > Grab, Defence > Offence!',
     levelCount: 3,
     load: () => import('./lunarBotWars.js').then((m) => m.lunarBotWarsGame),
     svg: `
@@ -41,9 +41,75 @@ export const GAMES = [
           <li>🏋️ <strong>Weight (Momentum p = m·v):</strong> Heavy rovers pack thicker hull armor and resist knockback, while lighter rovers accelerate faster and soar 6× higher off crater rims!</li>
           <li>📐 <strong>Height vs. Balance (Torque τ = h_CoG × F):</strong> A taller rover gets better crane leverage for 1/6g throws, but raises its <em>Center of Gravity</em>—requiring high <strong>Gyroscopic Balance</strong> so enemy hits don't tip it over!</li>
         </ul>
-        <p><strong>Non-Transitive Game Theory (Combat Triangle):</strong></p>
         <code class="formula-pill">🧲 Grab &gt; 🛡️ Defence • 🔥 Offence &gt; 🧲 Grab • 🛡️ Defence &gt; 🔥 Offence</code>
-        <p>⚖️ <strong>Balance Type (1/3 + 1/3 + 1/3):</strong> Splitting power equally across Offence, Defence, and Grab creates a game-theory <em>Nash Equilibrium</em>—zero type weaknesses against any specialist!</p>
+      `,
+    },
+  },
+  {
+    id: 'moon-rover-rumble',
+    title: 'Moon Rover Rumble',
+    category: 'Physics',
+    badge: '4-Letter Rooms',
+    accent: '#ffd23f',
+    gradient: 'linear-gradient(150deg, #4b5267 0%, #111522 85%)',
+    tagline: 'Pick Ranger, Rammer, Comet, Bulwark, Mantis or Crab! Host a 4-letter online room code, play 2P on 1 keyboard, or battle AI bots!',
+    levelCount: 1,
+    load: () => import('./rover/index.js').then((m) => m.moonRoverRumbleGame),
+    svg: `
+      <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="62" cy="40" r="22" fill="#1d4fa8"/>
+        <circle cx="55" cy="36" r="8" fill="#3f7d3a"/>
+        <path d="M0 138 Q 95 152 175 128 T 320 140 L 320 180 L 0 180 Z" fill="#475569"/>
+        <g transform="translate(115, 114)">
+          <rect x="-28" y="-16" width="56" height="18" rx="4" fill="#ff4d6d"/>
+          <rect x="-12" y="-32" width="20" height="12" rx="3" fill="#ff4d6d"/>
+          <circle cx="-18" cy="8" r="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+          <circle cx="0" cy="8" r="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+          <circle cx="18" cy="8" r="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+        </g>
+        <g transform="translate(225, 106)">
+          <rect x="-26" y="-16" width="52" height="18" rx="4" fill="#ffd23f"/>
+          <line x1="-26" y1="-8" x2="-52" y2="-14" stroke="#e2e8f0" stroke-width="4"/>
+          <circle cx="-16" cy="8" r="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+          <circle cx="16" cy="8" r="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+        </g>
+      </svg>
+    `,
+    stemGuide: {
+      title: 'Vacuum Ballistics & Mass Knockback',
+      html: `
+        <p>On the airless Moon, kicked-up regolith dust grains don't billow in clouds—every grain follows an exact parabolic trajectory and falls straight back down!</p>
+        <code class="formula-pill">Knockback ∝ (1 + Height) / (Mass × Balance)</code>
+        <p><strong>6 Distinct Rovers:</strong> Compare <em>Comet</em> (light &amp; ultra-fast, flies far when hit) vs. <em>Bulwark</em> (heavy 690 kg shield tank) vs. <em>Mantis</em> (tall long-reach grappler)!</p>
+      `,
+    },
+  },
+  {
+    id: 'gravity-garden',
+    title: 'Gravity Garden',
+    category: 'Physics',
+    badge: 'Orbital Sandbox',
+    accent: '#818cf8',
+    gradient: 'linear-gradient(150deg, #3b2a8f 0%, #0d1440 85%)',
+    tagline: 'Click and drag in 3D space to fling planets around a glowing star — can you keep 3 planets in stable multi-orbits?',
+    levelCount: 1,
+    load: () => import('./gravityGarden.js').then((m) => m.gravityGardenGame),
+    svg: `
+      <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="160" cy="90" rx="115" ry="52" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="5 4"/>
+        <ellipse cx="160" cy="90" rx="72" ry="32" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        <circle cx="160" cy="90" r="22" fill="#ffa21f"/>
+        <circle cx="232" cy="90" r="8" fill="#38bdf8"/>
+        <circle cx="72" cy="62" r="10" fill="#34d399"/>
+        <circle cx="215" cy="132" r="7" fill="#fb7185"/>
+      </svg>
+    `,
+    stemGuide: {
+      title: 'Kepler Orbits & Circular Orbital Velocity',
+      html: `
+        <p>To stay in a circular orbit at distance <code>r</code> from a star of mass <code>M</code>, a planet must move at an exact sideways speed so gravity bends its path into a circle:</p>
+        <code class="formula-pill">v_orbit = √(G · M / r)</code>
+        <p>That's why inner planets like <strong>Mercury</strong> whip around the Sun in just 88 days, while distant <strong>Neptune</strong> takes 165 Earth years!</p>
       `,
     },
   },
@@ -78,9 +144,37 @@ export const GAMES = [
       html: `
         <p>Every planet and star curves the space around it! Isaac Newton discovered that gravity pulls harder when masses are larger and closer together:</p>
         <code class="formula-pill">F = G · (m₁ · m₂) / r²</code>
-        <p><strong>Gravity Assist (Slingshot):</strong> Real NASA spacecraft like <em>Voyager 1</em> and <em>Juno</em> dive close behind giant planets like Jupiter to bend their path and steal orbital momentum—boosting speed without burning fuel!</p>
         <p><strong>Asteroid Kinetic Energy:</strong> In Sandbox Mode, doubling an asteroid's speed <strong>quadruples</strong> its explosive impact energy:</p>
         <code class="formula-pill">KE = ½ · m · v²</code>
+      `,
+    },
+  },
+  {
+    id: 'launch-lab',
+    title: 'Launch Lab',
+    category: 'Physics',
+    badge: 'Ballistics',
+    accent: '#fb7185',
+    gradient: 'linear-gradient(150deg, #d1495b 0%, #4a1020 85%)',
+    tagline: 'Dial in cannon angle & speed to hit distant bullseyes and mid-air rings across Earth, the Moon, and Mars!',
+    levelCount: 1,
+    load: () => import('./launchLab.js').then((m) => m.launchLabGame),
+    svg: `
+      <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M44 138 Q 150 18 262 138" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="5 5"/>
+        <circle cx="44" cy="138" r="14" fill="#8b5a2b"/>
+        <rect x="38" y="118" width="42" height="12" rx="4" fill="#2e3440" transform="rotate(-32 44 132)"/>
+        <ellipse cx="182" cy="74" rx="8" ry="22" fill="none" stroke="#ff3d7f" stroke-width="4"/>
+        <ellipse cx="262" cy="140" rx="22" ry="7" fill="#ffffff"/>
+        <ellipse cx="262" cy="140" rx="12" ry="4" fill="#d1495b"/>
+      </svg>
+    `,
+    stemGuide: {
+      title: 'Parabolic Trajectories Across Worlds',
+      html: `
+        <p>Horizontal distance on flat ground depends on launch speed squared, launch angle, and planetary gravity:</p>
+        <code class="formula-pill">Range = v² · sin(2θ) / g</code>
+        <p>Notice that complementary angles like <strong>30° and 60°</strong> land at the exact same spot—60° just arcs much higher into the sky!</p>
       `,
     },
   },
@@ -88,10 +182,10 @@ export const GAMES = [
     id: 'siege-lab',
     title: 'Siege Lab 3D',
     category: 'Physics',
-    badge: '3D Physics',
+    badge: '3D Destruction',
     accent: '#fb923c',
     gradient: 'linear-gradient(135deg, #3b1d14 0%, #111827 85%)',
-    tagline: 'Fire boulders, osmium cores & shockwave bombs across Moon, Mars, Earth & Jupiter gravity in real-time 3D!',
+    tagline: 'Fire boulders, osmium cores & shockwave bombs into 3D block fortresses across Moon, Mars, Earth & Jupiter!',
     levelCount: 4,
     load: () => import('./siegeLab.js').then((m) => m.siegeLabGame),
     svg: `
@@ -107,12 +201,76 @@ export const GAMES = [
       </svg>
     `,
     stemGuide: {
-      title: 'Projectile Motion & Planetary Gravity',
+      title: 'Rigid-Body Collisions & Momentum',
       html: `
-        <p>A launched projectile follows a curved <strong>parabola</strong> because horizontal velocity stays steady while gravity accelerates it downward every second!</p>
-        <code class="formula-pill">Range = (v₀² · sin(2θ)) / g</code>
-        <p><strong>45° Sweet Spot:</strong> On flat ground with no air drag, a 45° launch angle gives the maximum horizontal distance.</p>
-        <p><strong>Planetary Gravity:</strong> On the Moon (<code>g = 1.62 m/s²</code>), the exact same cannon shot travels <strong>6 times farther</strong> than on Earth (<code>9.81 m/s²</code>), while Jupiter's crushing gravity (<code>24.79 m/s²</code>) pulls boulders straight down!</p>
+        <p>Heavier projectiles like <strong>Osmium</strong> carry greater momentum (<code>p = m·v</code>) and kinetic energy into stone fortresses:</p>
+        <code class="formula-pill">KE = ½ · m · v²</code>
+        <p>Switch between Moon (<code>1.62 m/s²</code>) and Jupiter (<code>24.79 m/s²</code>) to watch gravity reshape every 3D block collapse!</p>
+      `,
+    },
+  },
+  {
+    id: 'pendulum-wave',
+    title: 'Pendulum Wave',
+    category: 'Physics',
+    badge: 'Wave Harmonics',
+    accent: '#c084fc',
+    gradient: 'linear-gradient(150deg, #8338ec 0%, #240b47 85%)',
+    tagline: 'Release up to 24 tuned 3D pendulums that morph into mesmerizing snakes, double-helices & chaos — then snap back in sync!',
+    levelCount: 1,
+    load: () => import('./pendulumWave.js').then((m) => m.pendulumWaveGame),
+    svg: `
+      <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="40" y="24" width="240" height="6" rx="3" fill="#cbd5e1"/>
+        <line x1="70" y1="30" x2="58" y2="132" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="110" y1="30" x2="122" y2="124" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="150" y1="30" x2="168" y2="115" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="190" y1="30" x2="176" y2="106" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="230" y1="30" x2="215" y2="96" stroke="#94a3b8" stroke-width="2"/>
+        <circle cx="58" cy="132" r="10" fill="#fb7185"/>
+        <circle cx="122" cy="124" r="10" fill="#fbbf24"/>
+        <circle cx="168" cy="115" r="10" fill="#34d399"/>
+        <circle cx="176" cy="106" r="10" fill="#38bdf8"/>
+        <circle cx="215" cy="96" r="10" fill="#c084fc"/>
+      </svg>
+    `,
+    stemGuide: {
+      title: 'Galileo’s Pendulum Law & Beat Frequencies',
+      html: `
+        <p>Galileo noticed that a pendulum's period depends <strong>only on string length and gravity</strong>—never on how heavy the bob is!</p>
+        <code class="formula-pill">T = 2π · √(L / g)</code>
+        <p>In this apparatus, the longest pendulum completes <strong>51 swings</strong> in 60 seconds, the next completes <strong>52</strong>, then <strong>53</strong>… so at exactly <code>t = 60 s</code>, every single ball realigns in unison!</p>
+      `,
+    },
+  },
+  {
+    id: 'fold-cube',
+    title: 'Fold-a-Cube',
+    category: 'Logic',
+    badge: '3D Geometry',
+    accent: '#2dd4bf',
+    gradient: 'linear-gradient(150deg, #2a9d8f 0%, #103531 85%)',
+    tagline: 'Predict whether a 6-square flat hexomino folds into a closed cube — then watch it hinge up in 3D and hunt all 11 nets!',
+    levelCount: 1,
+    load: () => import('./foldCube.js').then((m) => m.foldCubeGame),
+    svg: `
+      <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g transform="translate(85, 38)" stroke="#ffffff" stroke-width="2">
+          <rect x="34" y="0" width="32" height="32" fill="#ff595e"/>
+          <rect x="0" y="32" width="32" height="32" fill="#ffca3a"/>
+          <rect x="34" y="32" width="32" height="32" fill="#8ac926"/>
+          <rect x="68" y="32" width="32" height="32" fill="#1982c4"/>
+          <rect x="34" y="64" width="32" height="32" fill="#6a4c93"/>
+          <rect x="34" y="96" width="32" height="32" fill="#ff924c"/>
+        </g>
+        <text x="235" y="102" font-size="42" text-anchor="middle" fill="#ffd23f" font-weight="900">? → 🧊</text>
+      </svg>
+    `,
+    stemGuide: {
+      title: 'Hexominoes & The 11 Cube Nets',
+      html: `
+        <p>There are <strong>35 distinct hexominoes</strong> (flat shapes made of 6 edge-joined squares), and out of those 35, <strong>exactly 11</strong> fold into a closed 3D cube without overlapping faces!</p>
+        <code class="formula-pill">Euler’s Polyhedron Formula: V − E + F = 2 (8 − 12 + 6 = 2)</code>
       `,
     },
   },
@@ -143,43 +301,70 @@ export const GAMES = [
       html: `
         <p>When a laser beam hits a flat mirror, the angle it bounces off equals the exact angle it arrived:</p>
         <code class="formula-pill">Angle of Incidence (θᵢ) = Angle of Reflection (θᵣ)</code>
-        <p><strong>Additive Light Mixing (RGB):</strong> Unlike paint (which subtracts light), overlapping colored light beams <em>add</em> their wavelengths together—just like the pixels on your screen!</p>
-        <ul>
-          <li>🔴 Red + 🔵 Blue = 🟣 <strong>Magenta</strong></li>
-          <li>🔴 Red + 🟢 Green = 🟡 <strong>Yellow</strong></li>
-          <li>🔴 Red + 🟢 Green + 🔵 Blue = ⚪ <strong>Pure White Light</strong></li>
-        </ul>
+        <p>Overlapping Red, Green, and Blue light beams add wavelengths to form Yellow, Cyan, Magenta, and White!</p>
       `,
     },
   },
   {
-    id: 'rover-bot',
-    title: 'Rover Bot: Mars Coder',
-    category: 'Engineering',
-    badge: 'Robotics & Code',
-    accent: '#34d399',
-    gradient: 'linear-gradient(135deg, #431407 0%, #0f172a 85%)',
-    tagline: 'Write compact command queues & reusable subroutines to pilot a 6-wheel 3D Mars Rover over craters & laser gates!',
-    levelCount: 4,
-    load: () => import('./roverBot.js').then((m) => m.roverBotGame),
+    id: 'laser-lab',
+    title: 'Laser Lab: Endless',
+    category: 'Logic',
+    badge: 'Infinite Puzzles',
+    accent: '#22d3ee',
+    gradient: 'linear-gradient(150deg, #00a6a6 0%, #052c33 85%)',
+    tagline: 'Endless procedurally generated 3D mirror mazes with decoy mirrors — flip 45° mirrors to thread one laser through every crystal!',
+    levelCount: 1,
+    load: () => import('./laserLab.js').then((m) => m.laserLabGame),
     svg: `
       <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="40" y="124" width="240" height="18" rx="6" fill="#9a3412"/>
-        <rect x="108" y="88" width="66" height="28" rx="6" fill="#f8fafc"/>
-        <rect x="150" y="64" width="22" height="16" rx="4" fill="#fbbf24"/>
-        <line x1="161" y1="80" x2="161" y2="88" stroke="#94a3b8" stroke-width="5"/>
-        <circle cx="118" cy="120" r="11" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
-        <circle cx="141" cy="120" r="11" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
-        <circle cx="164" cy="120" r="11" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
-        <polygon points="242,84 256,102 242,120 228,102" fill="#34d399"/>
+        <polyline points="35,90 120,90 120,45 225,45 225,135 285,135" fill="none" stroke="#ff3b3b" stroke-width="5"/>
+        <rect x="108" y="86" width="24" height="6" fill="#e2e8f0" transform="rotate(-45 120 90)"/>
+        <rect x="108" y="42" width="24" height="6" fill="#e2e8f0" transform="rotate(-45 120 45)"/>
+        <rect x="213" y="42" width="24" height="6" fill="#e2e8f0" transform="rotate(45 225 45)"/>
+        <rect x="213" y="132" width="24" height="6" fill="#e2e8f0" transform="rotate(45 225 135)"/>
+        <polygon points="175,30 187,45 175,60 163,45" fill="#66e0ff"/>
+        <polygon points="265,120 277,135 265,150 253,135" fill="#66e0ff"/>
       </svg>
     `,
     stemGuide: {
-      title: 'Space Robotics & Subroutines',
+      title: 'Procedural Solvability & 45° Periscopes',
       html: `
-        <p>Radio signals take between <strong>4 and 24 minutes</strong> to travel from Earth to Mars! Because of light-speed lag, NASA engineers can't drive <em>Perseverance</em> with a live joystick—they upload autonomous command sequences.</p>
-        <code class="formula-pill">DRY Principle: "Don't Repeat Yourself"</code>
-        <p><strong>Subroutines (Macro M1):</strong> Packing a repeating pattern like <code>[Move, Right, Move, Left]</code> inside <strong>M1</strong> and calling it 3 times turns 12 lines of code into just 7!</p>
+        <p>Every puzzle in Laser Lab is generated backward from a valid non-self-intersecting ray walk—guaranteeing <strong>100% mathematical solvability</strong> even as decoy mirrors appear at higher levels!</p>
+        <code class="formula-pill">45° Mirror Tilt → 2 × 45° = 90° Beam Deflection</code>
+      `,
+    },
+  },
+  {
+    id: 'circuit-flip',
+    title: 'Circuit Flip',
+    category: 'Logic',
+    badge: 'Parity Puzzle',
+    accent: '#60a5fa',
+    gradient: 'linear-gradient(150deg, #4361ee 0%, #121d54 85%)',
+    tagline: 'Each tap flips a 3D tile plus its 4 neighbors! Scale from 3×3 up to 5×5 boards and power every tile simultaneously.',
+    levelCount: 1,
+    load: () => import('./circuitFlip.js').then((m) => m.circuitFlipGame),
+    svg: `
+      <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g transform="translate(98, 28)">
+          <rect x="0" y="0" width="36" height="36" rx="6" fill="#40d8ff"/>
+          <rect x="44" y="0" width="36" height="36" rx="6" fill="#3a4570"/>
+          <rect x="88" y="0" width="36" height="36" rx="6" fill="#40d8ff"/>
+          <rect x="0" y="44" width="36" height="36" rx="6" fill="#3a4570"/>
+          <rect x="44" y="44" width="36" height="36" rx="6" fill="#ffd23f"/>
+          <rect x="88" y="44" width="36" height="36" rx="6" fill="#3a4570"/>
+          <rect x="0" y="88" width="36" height="36" rx="6" fill="#40d8ff"/>
+          <rect x="44" y="88" width="36" height="36" rx="6" fill="#3a4570"/>
+          <rect x="88" y="88" width="36" height="36" rx="6" fill="#40d8ff"/>
+        </g>
+      </svg>
+    `,
+    stemGuide: {
+      title: 'Modulo-2 Arithmetic & Commutativity',
+      html: `
+        <p>Circuit Flip (known in math as <em>Lights Out</em> over the finite field <code>GF(2)</code>) has two superpower shortcuts:</p>
+        <code class="formula-pill">Tap + Tap = 0 (mod 2) • Order of taps NEVER matters!</code>
+        <p>Because pressing a tile twice cancels out completely, no optimal solution ever taps the same tile more than once!</p>
       `,
     },
   },
@@ -210,7 +395,143 @@ export const GAMES = [
       html: `
         <p>Architects, mechanical engineers, and 3D game artists represent 3D objects on flat blueprints using three 90° <strong>Orthographic Projections</strong>:</p>
         <code class="formula-pill">Front (X, Y) • Side (Z, Y) • Plan / Top (X, Z)</code>
-        <p><strong>Spatial Surprising Fact:</strong> Multiple different 3D voxel sculptures can cast the <em>exact same</em> three shadows! Finding the sculpture with the fewest cubes is an optimization problem in computational geometry.</p>
+      `,
+    },
+  },
+  {
+    id: 'binary-bulbs',
+    title: 'Binary Bulbs',
+    category: 'Math',
+    badge: 'Bits & Bytes',
+    accent: '#fde047',
+    gradient: 'linear-gradient(150deg, #b5892e 0%, #302207 85%)',
+    tagline: 'Click glowing 3D Edison filament bulbs (128, 64, 32, 16, 8, 4, 2, 1) to build target numbers in base-2 binary!',
+    levelCount: 1,
+    load: () => import('./binaryBulbs.js').then((m) => m.binaryBulbsGame),
+    svg: `
+      <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g transform="translate(58, 92)">
+          <circle cx="0" cy="-16" r="20" fill="#ffd23f"/>
+          <rect x="-8" y="4" width="16" height="12" fill="#94a3b8"/>
+          <text x="0" y="36" font-size="14" fill="#fde68a" text-anchor="middle" font-weight="800">8 (1)</text>
+        </g>
+        <g transform="translate(126, 92)">
+          <circle cx="0" cy="-16" r="20" fill="#475569"/>
+          <rect x="-8" y="4" width="16" height="12" fill="#94a3b8"/>
+          <text x="0" y="36" font-size="14" fill="#94a3b8" text-anchor="middle" font-weight="800">4 (0)</text>
+        </g>
+        <g transform="translate(194, 92)">
+          <circle cx="0" cy="-16" r="20" fill="#ffd23f"/>
+          <rect x="-8" y="4" width="16" height="12" fill="#94a3b8"/>
+          <text x="0" y="36" font-size="14" fill="#fde68a" text-anchor="middle" font-weight="800">2 (1)</text>
+        </g>
+        <g transform="translate(262, 92)">
+          <circle cx="0" cy="-16" r="20" fill="#ffd23f"/>
+          <rect x="-8" y="4" width="16" height="12" fill="#94a3b8"/>
+          <text x="0" y="36" font-size="14" fill="#fde68a" text-anchor="middle" font-weight="800">1 (1)</text>
+        </g>
+        <text x="160" y="36" font-size="22" fill="#ffd23f" text-anchor="middle" font-weight="900">1011₂ = 11</text>
+      </svg>
+    `,
+    stemGuide: {
+      title: 'Base-2 Binary & How Transistors Count',
+      html: `
+        <p>Inside every CPU, billions of microscopic transistors switch between just two states: <strong>ON (1)</strong> and <strong>OFF (0)</strong>. Each bit position doubles in value from right to left:</p>
+        <code class="formula-pill">128 • 64 • 32 • 16 • 8 • 4 • 2 • 1  (1 Byte = 0 to 255)</code>
+      `,
+    },
+  },
+  {
+    id: 'tower-shuffle',
+    title: 'Tower Shuffle',
+    category: 'Math',
+    badge: 'Recursion 2ⁿ−1',
+    accent: '#fb923c',
+    gradient: 'linear-gradient(150deg, #f4a259 0%, #582a0b 85%)',
+    tagline: 'Move 3 to 8 rainbow 3D disks to the right peg without ever placing larger on smaller — or watch the recursive robot solve it!',
+    levelCount: 1,
+    load: () => import('./towerShuffle.js').then((m) => m.towerShuffleGame),
+    svg: `
+      <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="35" y="142" width="250" height="12" rx="4" fill="#7a4a26"/>
+        <rect x="82" y="54" width="8" height="88" fill="#d9c7a7"/>
+        <rect x="156" y="54" width="8" height="88" fill="#d9c7a7"/>
+        <rect x="230" y="54" width="8" height="88" fill="#d9c7a7"/>
+        <rect x="48" y="126" width="76" height="16" rx="6" fill="#38bdf8"/>
+        <rect x="58" y="108" width="56" height="16" rx="6" fill="#34d399"/>
+        <rect x="68" y="90" width="36" height="16" rx="6" fill="#fbbf24"/>
+        <rect x="210" y="126" width="48" height="16" rx="6" fill="#fb7185"/>
+      </svg>
+    `,
+    stemGuide: {
+      title: 'Towers of Hanoi & Recursive Algorithms',
+      html: `
+        <p>To move <code>n</code> disks to the goal peg, you must first move <code>n − 1</code> disks to the middle peg, move the largest disk once, and then move the <code>n − 1</code> disks on top of it!</p>
+        <code class="formula-pill">Minimum Moves M(n) = 2 · M(n − 1) + 1 = 2ⁿ − 1</code>
+        <p>For 4 disks that's <strong>15 moves</strong>; for 8 disks it's <strong>255 moves</strong>; for 64 disks it would take 585 billion years at 1 move per second!</p>
+      `,
+    },
+  },
+  {
+    id: 'fractal-forest',
+    title: 'Fractal Forest',
+    category: 'Math',
+    badge: '40k Branches',
+    accent: '#4ade80',
+    gradient: 'linear-gradient(150deg, #3a7d44 0%, #0d2612 85%)',
+    tagline: 'Sculpt a 3D tree up to 40,000 branches from one simple recursive rule — morph angles, twist, wildness & seasons in real time!',
+    levelCount: 1,
+    load: () => import('./fractalForest.js').then((m) => m.fractalForestGame),
+    svg: `
+      <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="160" y1="156" x2="160" y2="108" stroke="#8b5a2b" stroke-width="9" stroke-linecap="round"/>
+        <line x1="160" y1="108" x2="126" y2="74" stroke="#8b5a2b" stroke-width="6" stroke-linecap="round"/>
+        <line x1="160" y1="108" x2="194" y2="74" stroke="#8b5a2b" stroke-width="6" stroke-linecap="round"/>
+        <line x1="126" y1="74" x2="102" y2="48" stroke="#8b5a2b" stroke-width="4"/>
+        <line x1="126" y1="74" x2="144" y2="46" stroke="#8b5a2b" stroke-width="4"/>
+        <line x1="194" y1="74" x2="176" y2="46" stroke="#8b5a2b" stroke-width="4"/>
+        <line x1="194" y1="74" x2="218" y2="48" stroke="#8b5a2b" stroke-width="4"/>
+        <circle cx="102" cy="44" r="14" fill="#4ade80"/>
+        <circle cx="144" cy="42" r="15" fill="#22c55e"/>
+        <circle cx="176" cy="42" r="15" fill="#4ade80"/>
+        <circle cx="218" cy="44" r="14" fill="#22c55e"/>
+      </svg>
+    `,
+    stemGuide: {
+      title: 'Self-Similarity & Exponential Geometric Series',
+      html: `
+        <p>Fractals repeat the same branching rule at smaller and smaller scales—just like real trees, river deltas, lightning bolts, and human lungs!</p>
+        <code class="formula-pill">Total Branches = 1 + b + b² + … + bᵈ = (bᵈ⁺¹ − 1) / (b − 1)</code>
+      `,
+    },
+  },
+  {
+    id: 'rover-bot',
+    title: 'Rover Bot: Mars Coder',
+    category: 'Engineering',
+    badge: 'Robotics & Code',
+    accent: '#34d399',
+    gradient: 'linear-gradient(135deg, #431407 0%, #0f172a 85%)',
+    tagline: 'Write compact command queues & reusable subroutines to pilot a 6-wheel 3D Mars Rover over craters & laser gates!',
+    levelCount: 4,
+    load: () => import('./roverBot.js').then((m) => m.roverBotGame),
+    svg: `
+      <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="40" y="124" width="240" height="18" rx="6" fill="#9a3412"/>
+        <rect x="108" y="88" width="66" height="28" rx="6" fill="#f8fafc"/>
+        <rect x="150" y="64" width="22" height="16" rx="4" fill="#fbbf24"/>
+        <line x1="161" y1="80" x2="161" y2="88" stroke="#94a3b8" stroke-width="5"/>
+        <circle cx="118" cy="120" r="11" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+        <circle cx="141" cy="120" r="11" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+        <circle cx="164" cy="120" r="11" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+        <polygon points="242,84 256,102 242,120 228,102" fill="#34d399"/>
+      </svg>
+    `,
+    stemGuide: {
+      title: 'Space Robotics & Subroutines',
+      html: `
+        <p>Radio signals take between <strong>4 and 24 minutes</strong> to travel from Earth to Mars! NASA engineers upload autonomous command sequences and subroutines.</p>
+        <code class="formula-pill">DRY Principle: "Don't Repeat Yourself"</code>
       `,
     },
   },
@@ -237,12 +558,8 @@ export const GAMES = [
     stemGuide: {
       title: 'Trusses, Tension & Compression',
       html: `
-        <p>Why is every bridge crane, roller coaster, and roof frame built out of <strong>triangles</strong>? Because a square frame collapses sideways when pushed, while a triangle cannot change shape without lengthening or shortening its sides!</p>
+        <p>Triangles cannot deform without lengthening or shortening their sides! Watch top chords glow Blue under compression while bottom chords glow Red under tension:</p>
         <code class="formula-pill">Axial Strain ε = (L − L₀) / L₀</code>
-        <ul>
-          <li>🔵 <strong>Compression:</strong> Pushing force that squeezes top truss chords together.</li>
-          <li>🔴 <strong>Tension:</strong> Pulling force that stretches bottom chords and cables apart.</li>
-        </ul>
       `,
     },
   },

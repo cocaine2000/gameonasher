@@ -1,0 +1,96 @@
+/* Moon Rover Rumble styles (loaded only while the game is open) */
+.rv-lobby {
+  position: absolute; inset: 0; z-index: 15; overflow: auto;
+  display: flex; justify-content: flex-end; align-items: flex-start;
+  padding: 16px 20px 20px; pointer-events: none;
+}
+.rv-lobby[hidden] { display: none; }
+.rv-panel {
+  pointer-events: auto; width: min(620px, 100%);
+  background: rgba(12, 16, 32, 0.9); border: 1px solid var(--line); border-radius: 18px;
+  padding: 18px 20px; backdrop-filter: blur(8px); box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.rv-panel h2 { margin: 0; font-size: 1.8rem; }
+.rv-panel h4 { margin: 14px 0 8px; color: var(--accent); }
+.rv-sub { color: var(--muted); margin: 6px 0 12px; line-height: 1.4; }
+.rv-modes, .rv-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.rv-modes button, .rv-seg button {
+  border: 1px solid var(--line); background: transparent; color: var(--ink);
+  padding: 7px 12px; border-radius: 10px; font-weight: 700;
+}
+.rv-modes button.on, .rv-seg button.on { background: var(--accent); color: #1a1300; border-color: var(--accent); }
+.rv-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rv-card {
+  text-align: left; color: var(--ink); background: rgba(255,255,255,0.04);
+  border: 2px solid transparent; border-radius: 12px; padding: 8px 10px; font-size: 0.8rem;
+}
+.rv-card:hover { background: rgba(255,255,255,0.08); }
+.rv-card.on { border-color: var(--pc); background: rgba(255,255,255,0.1); }
+.rv-card-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; }
+.rv-type { font-size: 0.72rem; color: var(--muted); }
+.rv-blurb { color: var(--muted); margin: 3px 0 6px; min-height: 2.4em; }
+.rv-bar { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 6px; font-size: 0.68rem; color: var(--muted); }
+.rv-bar i { height: 5px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+.rv-bar b { display: block; height: 100%; border-radius: 3px; }
+.rv-settings { display: grid; gap: 8px; margin: 14px 0 4px; }
+.rv-opt { display: flex; align-items: center; gap: 10px; }
+.rv-opt > span { width: 130px; font-weight: 600; font-size: 0.9rem; }
+.rv-go { font-size: 1.15rem; padding: 10px 22px; margin-top: 12px; }
+.rv-online { margin-top: 12px; }
+.rv-online input {
+  background: rgba(255,255,255,0.08); border: 1px solid var(--line); color: var(--ink);
+  border-radius: 8px; padding: 7px 10px; font: inherit;
+}
+.rv-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.rv-row .btn { margin: 0; }
+.rv-code { font-size: 1.3rem; margin: 10px 0 4px; }
+.rv-code b { color: var(--accent); letter-spacing: 0.15em; font-size: 1.8rem; }
+.rv-status { color: #ff9f9f; min-height: 1em; }
+.rv-wait { margin: 14px 0; font-size: 1.05rem; }
+.rv-plist { margin: 8px 0; display: grid; gap: 4px; }
+.rv-plist i, .rv-srow i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+.rv-rules {
+  margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.05);
+  display: grid; gap: 3px; font-size: 0.92rem;
+}
+.rv-rules .hint { margin-top: 4px; }
+
+.rv-hud { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+.rv-hud > * { pointer-events: auto; }
+.rv-top {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%); text-align: center;
+  font-weight: 700; text-shadow: 0 2px 8px #000; pointer-events: none;
+}
+.rv-count { font-size: 4rem; color: var(--accent); line-height: 1; }
+.rv-win { font-size: 2.2rem; }
+.rv-score { top: 64px; right: 16px; min-width: 210px; font-size: 0.88rem; }
+.rv-srow { display: flex; align-items: center; gap: 4px; margin: 3px 0; }
+.rv-srow span { flex: 1; }
+.rv-srow.out { opacity: 0.4; }
+.rv-help { bottom: 16px; left: 16px; font-size: 0.82rem; line-height: 1.6; }
+.rv-mini { margin-top: 4px; color: var(--muted); }
+.rv-leave { position: absolute; top: 10px; right: 16px; background: var(--panel) !important; margin: 0 !important; }
+.rv-moves { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: grid; gap: 8px; pointer-events: none; }
+.rv-mrow { display: flex; align-items: center; gap: 6px; }
+.rv-mrow span {
+  width: 46px; height: 46px; display: grid; place-items: center; font-size: 1.5rem;
+  background: rgba(12,16,32,0.8); border: 2px solid var(--pc); border-radius: 12px; transition: all 0.1s;
+}
+.rv-mrow span.cool { opacity: 0.35; }
+.rv-mrow span.act { transform: scale(1.2); background: var(--pc); }
+.rv-mrow em { font-style: normal; font-weight: 700; text-shadow: 0 2px 6px #000; margin-left: 6px; }
+.rv-labels { position: absolute; inset: 0; z-index: 11; pointer-events: none; overflow: hidden; }
+.rv-label {
+  position: absolute; left: 0; top: 0; font-size: 0.8rem; font-weight: 800; text-align: center;
+  text-shadow: 0 1px 4px #000; white-space: nowrap;
+}
+.rv-label i { display: block; width: 70px; height: 6px; margin: 3px auto 0; background: rgba(0,0,0,0.6); border-radius: 3px; overflow: hidden; }
+.rv-label b { display: block; height: 100%; }
+.rv-float {
+  position: absolute; left: 0; top: 0; font-weight: 900; font-size: 1.35rem; white-space: nowrap;
+  text-shadow: 0 2px 0 #000, 0 0 12px rgba(0,0,0,0.8);
+}
+@media (max-width: 720px) {
+  .rv-cards { grid-template-columns: repeat(2, 1fr); }
+  .rv-help, .rv-score { display: none; }
+}
