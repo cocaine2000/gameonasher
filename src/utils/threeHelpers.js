@@ -124,10 +124,23 @@ export function createStage(container, options = {}) {
     return () => tickCallbacks.delete(fn);
   }
 
+  function disposeMaterial(mat) {
+    if (!mat) return;
+    for (const key of Object.keys(mat)) {
+      const val = mat[key];
+      if (val && val.isTexture) {
+        val.dispose();
+      }
+    }
+    mat.dispose?.();
+  }
+
   function animate() {
     if (disposed) return;
     rafId = requestAnimationFrame(animate);
-    const dt = Math.min(clock.getDelta(), 0.05);
+    const rawDt = clock.getDelta();
+    if (document.hidden) return;
+    const dt = Math.min(rawDt, 0.05);
     const elapsed = clock.elapsedTime;
 
     for (let i = bursts.length - 1; i >= 0; i--) {
@@ -171,8 +184,8 @@ export function createStage(container, options = {}) {
     scene.traverse((obj) => {
       if (obj.geometry) obj.geometry.dispose();
       if (obj.material) {
-        if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
-        else obj.material.dispose();
+        if (Array.isArray(obj.material)) obj.material.forEach(disposeMaterial);
+        else disposeMaterial(obj.material);
       }
     });
     particleGeo.dispose();

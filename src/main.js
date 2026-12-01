@@ -28,7 +28,10 @@ const victoryMsg = document.getElementById('victory-message');
 const victoryStats = document.getElementById('victory-stats');
 const victoryNextBtn = document.getElementById('victory-next-btn');
 
+const gameSearchInput = document.getElementById('game-search');
+
 let activeCategory = 'all';
+let searchQuery = '';
 let activeGameMeta = null;
 let activeGameModule = null;
 let activeGameInstance = null;
@@ -81,25 +84,57 @@ resetProgressBtn.addEventListener('click', () => {
   }
 });
 
-// Render Semantic Game Cards (<article class="game-card"> with subgrid & stretched link)
+function updateFilterCounts() {
+  const allBtn = document.querySelector('.filter-pill[data-filter="all"]');
+  const mpBtn = document.querySelector('.filter-pill[data-filter="Multiplayer"]');
+  if (allBtn) allBtn.textContent = `✨ All (${GAMES.length})`;
+  if (mpBtn) {
+    const mpCount = GAMES.filter((g) => g.multiplayer).length;
+    mpBtn.textContent = `🌐 Multiplayer (${mpCount})`;
+  }
+}
+
+// Render Semantic Game Cards (<article class="game-card"> with subgrid, stretched link & deferred below-fold rendering)
 function renderGameCards() {
-  const filtered =
-    activeCategory === 'all' ? GAMES : GAMES.filter((g) => g.category === activeCategory);
+  updateFilterCounts();
+  const q = searchQuery.trim().toLowerCase();
+
+  const filtered = GAMES.filter((g) => {
+    const catOk =
+      activeCategory === 'all'
+        ? true
+        : activeCategory === 'Multiplayer'
+          ? Boolean(g.multiplayer)
+          : g.category === activeCategory;
+    if (!catOk) return false;
+    if (!q) return true;
+    const hay = `${g.title} ${g.badge} ${g.category} ${g.tagline} ${g.multiplayer ? 'multiplayer online' : ''}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (filtered.length === 0) {
+    gameGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:2rem 0;">No 3D games matched "${q.replace(/[<>&"]/g, '')}". Try clearing the search filter!</p>`;
+    return;
+  }
 
   gameGrid.innerHTML = filtered
-    .map((g) => {
+    .map((g, idx) => {
       const doneCount = progressStore.getCompletedCount(g.id);
       const totalCount = g.levelCount || 1;
       const progressText =
         doneCount === 0
-          ? `${totalCount} Challenges`
+          ? `${totalCount} ${totalCount === 1 ? 'Lab Mode' : 'Challenges'}`
           : doneCount >= totalCount
             ? `★ All ${totalCount} Complete!`
             : `${doneCount}/${totalCount} Solved`;
 
+      // Apply content-visibility: auto ONLY to cards strictly below the initial fold (idx >= 6)
+      const deferClass = idx >= 6 ? ' deferred-card' : '';
+      const mpPill = g.multiplayer ? `<span class="mp-corner-pill">🌐 MULTIPLAYER</span>` : '';
+
       return `
-        <article class="game-card" data-game-id="${g.id}" style="--card-accent:${g.accent};--card-gradient:${g.gradient}">
-          <div class="media">${g.svg}</div>
+        <article class="game-card${deferClass}" data-game-id="${g.id}" style="--card-accent:${g.accent};--card-gradient:${g.gradient}">
+          <div class="media">${g.svg}${mpPill}</div>
           <header>
             <h2><a href="#/game/${g.id}" class="card-link">${g.title}</a></h2>
             <span class="badge-pill">${g.badge}</span>
@@ -113,6 +148,21 @@ function renderGameCards() {
       `;
     })
     .join('');
+}
+
+if (gameSearchInput) {
+  gameSearchInput.addEventListener('input', () => {
+    searchQuery = gameSearchInput.value;
+    renderGameCards();
+  });
+  gameSearchInput.addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const firstLink = gameGrid.querySelector('a.card-link');
+      if (firstLink) firstLink.focus();
+    }
+  });
 }
 
 // Category Filter Pills

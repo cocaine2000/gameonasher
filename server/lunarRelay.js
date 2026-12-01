@@ -1,9 +1,10 @@
 import { WebSocketServer } from 'ws';
 import { createGameRelayWss } from './gameRelay.js';
+import { createUniversalHubWss } from './universalHub.js';
 
 export function createLunarWss() {
   const wss = new WebSocketServer({ noServer: true });
-  const players = new Map(); // clientId -> { ws, profile, state, lastSeen }
+  const players = new Map();
 
   function broadcast(payload, excludeId = null) {
     const raw = JSON.stringify(payload);
@@ -135,17 +136,24 @@ export function createLunarWss() {
 }
 
 /**
- * Attaches BOTH `/ws-lunar` (Lunar Bot Wars) and `/game-relay` (Moon Rover Rumble 4-letter rooms)
- * onto a single HTTP server cleanly.
+ * Attaches ALL 3 multiplayer WebSocket routers onto one HTTP server:
+ * - `/ws-hub`     -> Universal 100-Game Multiplayer Hub (all new multiplayer games)
+ * - `/ws-lunar`   -> Lunar Bot Wars 3D dedicated relay
+ * - `/game-relay` -> Moon Rover Rumble 4-letter room relay
  */
 export function attachLunarRelay(httpServer, { destroyUnknown = false } = {}) {
   if (!httpServer) return null;
+  const hub = createUniversalHubWss();
   const lunar = createLunarWss();
   const roomRelay = createGameRelayWss();
 
   httpServer.on('upgrade', (req, socket, head) => {
     const url = req.url || '';
-    if (url.startsWith('/ws-lunar')) {
+    if (url.startsWith('/ws-hub')) {
+      hub.wss.handleUpgrade(req, socket, head, (ws) => {
+        hub.wss.emit('connection', ws, req);
+      });
+    } else if (url.startsWith('/ws-lunar')) {
       lunar.wss.handleUpgrade(req, socket, head, (ws) => {
         lunar.wss.emit('connection', ws, req);
       });
@@ -161,5 +169,6 @@ export function attachLunarRelay(httpServer, { destroyUnknown = false } = {}) {
   return {
     getOnlineCount: () => lunar.getOnlineCount(),
     getRoomCount: () => roomRelay.getRoomCount(),
+    getHubStats: () => hub.getStats(),
   };
 }

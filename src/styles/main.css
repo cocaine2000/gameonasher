@@ -227,6 +227,62 @@ a:focus-visible {
   gap: 0.55rem;
 }
 
+.hub-search {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  margin-block-end: 0.9rem;
+}
+
+.hub-search-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #cbd5e1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.hub-search input[type="search"] {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  inline-size: min(460px, 90dvw);
+  min-block-size: 46px;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(148, 163, 184, 0.42);
+  background: rgba(11, 16, 32, 0.88);
+  backdrop-filter: blur(10px);
+  color: var(--text-main);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.hub-search input[type="search"]:focus-visible {
+  outline: 2px solid var(--brand-color);
+  outline-offset: 2px;
+  border-color: var(--brand-color);
+}
+
+/* Defer layout/paint for off-screen cards below the initial fold (100+ game scale) */
+.game-card.deferred-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 340px;
+}
+
+.mp-corner-pill {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-start: 0.55rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgba(6, 78, 59, 0.88);
+  border: 1px solid rgba(52, 211, 153, 0.65);
+  color: #6ee7b7;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
 .filter-pill {
   padding-block: 0.48rem;
   padding-inline: 1rem;

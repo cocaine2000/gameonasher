@@ -111,6 +111,15 @@ export function createStage(el, opts = {}) {
     return raycaster.ray;
   }
 
+  function disposeMat(mat) {
+    if (!mat) return;
+    for (const k of Object.keys(mat)) {
+      const v = mat[k];
+      if (v && v.isTexture) v.dispose();
+    }
+    mat.dispose?.();
+  }
+
   function dispose() {
     running = false;
     cancelAnimationFrame(raf);
@@ -119,8 +128,8 @@ export function createStage(el, opts = {}) {
     scene.traverse((o) => {
       o.geometry?.dispose?.();
       const m = o.material;
-      if (Array.isArray(m)) m.forEach((x) => x.dispose?.());
-      else m?.dispose?.();
+      if (Array.isArray(m)) m.forEach(disposeMat);
+      else disposeMat(m);
     });
     envTex?.dispose();
     renderer.dispose();

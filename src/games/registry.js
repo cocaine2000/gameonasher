@@ -1,10 +1,12 @@
-// Lazy-loaded 3D STEM Game Catalog — 17 Playable 3D Games & Sandboxes!
-// Each game chunk is fetched on demand only when a player clicks its card.
-export const GAMES = [
+// Lazy-loaded 3D STEM Game Catalog — Scales to 100+ Multiplayer 3D Games!
+// Drop a `<name>.meta.js` file in `src/games/` to auto-register new games with zero edits here.
+const CORE_GAMES = [
   {
     id: 'lunar-bot-wars',
+    order: 2,
     title: 'Lunar Bot Wars 3D',
     category: 'Physics',
+    multiplayer: true,
     badge: 'Multiplayer • 1/6g',
     accent: '#34d399',
     gradient: 'radial-gradient(circle at 30% 25%, #1e293b 0%, #050814 85%)',
@@ -47,8 +49,10 @@ export const GAMES = [
   },
   {
     id: 'moon-rover-rumble',
+    order: 3,
     title: 'Moon Rover Rumble',
     category: 'Physics',
+    multiplayer: true,
     badge: '4-Letter Rooms',
     accent: '#ffd23f',
     gradient: 'linear-gradient(150deg, #4b5267 0%, #111522 85%)',
@@ -564,3 +568,19 @@ export const GAMES = [
     },
   },
 ];
+
+// Auto-discover drop-in `*.meta.js` game manifests for effortless 100+ game scaling!
+const discoveredModules = import.meta.glob('./*.meta.js', { eager: true });
+const discoveredGames = Object.values(discoveredModules)
+  .map((m) => m.default)
+  .filter((g) => g && g.id);
+
+const mergedById = new Map();
+for (const g of [...discoveredGames, ...CORE_GAMES]) {
+  if (!mergedById.has(g.id)) mergedById.set(g.id, g);
+}
+
+export const GAMES = Array.from(mergedById.values()).sort(
+  (a, b) => (a.order ?? 100) - (b.order ?? 100)
+);
+

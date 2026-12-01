@@ -141,12 +141,24 @@ export function initHero3D(canvas) {
   ro.observe(parent);
 
   let raf = 0;
-  let paused = false;
+  let routePaused = false;
+  let offscreenPaused = false;
   const clock = new THREE.Clock();
+
+  // Pause hero WebGL rendering when scrolled off-screen across 100+ game cards
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        offscreenPaused = !entry.isIntersecting;
+      });
+    },
+    { rootMargin: '200px' }
+  );
+  io.observe(parent);
 
   function tick() {
     raf = requestAnimationFrame(tick);
-    if (paused) return;
+    if (routePaused || offscreenPaused || document.hidden) return;
     const t = clock.getElapsedTime();
     camera.position.x += (targetMouseX * 1.1 - camera.position.x) * 0.05;
     camera.position.y += (targetMouseY * 0.65 - camera.position.y) * 0.05;
@@ -167,11 +179,12 @@ export function initHero3D(canvas) {
 
   return {
     setPaused(val) {
-      paused = val;
+      routePaused = val;
     },
     dispose() {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('click', onClick);
       renderer.dispose();
